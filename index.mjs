@@ -39,6 +39,10 @@
  *   idleTimeoutMs abort a turn with no Quick progress for this long (default 300000; 0 = off); keepalives don't count
  *   showQuickTools surface Quick's own tool_start events as [Quick: name] reasoning lines (default true)
  *   stableDeviceId direct sessions send a stable per-account device id as outpostId, like the desktop (default true; false = empty)
+ *   dshMode      rewrite DeepSeek Harness (dsh-go) project-instructions blocks to a neutral
+ *                system prompt so Quick's content filter accepts the turn (default true)
+ *   dshAdvancedFallback route DSH's `advanced` model to `smart`, because Quick Lite rejects
+ *                advanced with an upstream 502 (default true)
  *   log          function(line) for plugin diagnostics
  *
  * Models are Quick's agent modes, not raw model ids:
@@ -386,6 +390,30 @@ export const AwsQuickAuthPlugin = async (_input, options) => {
                 error: `无法连接 Amazon Quick 后端：${String(e?.message ?? e).slice(0, 300)}。请确认已安装并登录 Amazon Quick 桌面版。`,
               }
             }
+          },
+        },
+      ],
+      options: [
+        {
+          key: 'dshMode',
+          label: 'DSH / dsh-go compatibility',
+          description: "Rewrites DeepSeek Harness's <project_instructions> system block to a neutral prompt, so Amazon Quick's content filter accepts dsh-go turns.",
+          default: true,
+          labels: { zh: 'DSH / dsh-go 兼容', 'zh-TW': 'DSH / dsh-go 相容' },
+          descriptions: {
+            zh: '把 DeepSeek Harness 的 <project_instructions> 系统提示词块替换为中性提示，避免 Amazon Quick 的内容过滤拦截 dsh-go 的整轮请求。',
+            'zh-TW': '把 DeepSeek Harness 的 <project_instructions> 系統提示詞區塊替換為中性提示，避免 Amazon Quick 的內容過濾攔截 dsh-go 的整輪請求。',
+          },
+        },
+        {
+          key: 'dshAdvancedFallback',
+          label: 'Route DSH advanced to smart',
+          description: 'When a DSH request asks for advanced, use smart instead: Quick Lite answers advanced with an upstream 502.',
+          default: true,
+          labels: { zh: 'dsh 的 advanced 自动走 smart', 'zh-TW': 'dsh 的 advanced 自動走 smart' },
+          descriptions: {
+            zh: 'dsh 请求选择 advanced 时自动使用 smart：Quick Lite 对 advanced 会稳定返回上游 502。',
+            'zh-TW': 'dsh 請求選擇 advanced 時自動使用 smart：Quick Lite 對 advanced 會穩定回傳上游 502。',
           },
         },
       ],

@@ -1,7 +1,7 @@
 {
   "name": "magpie-aws-quick",
-  "version": "0.1.14",
-  "description": "magpie / OpenCode provider plugin: use your own Amazon Quick (AWS Quick) account as a provider",
+  "version": "0.1.15-dsh.1",
+  "description": "magpie / OpenCode provider plugin: use your own Amazon Quick (AWS Quick) account as a provider, with DeepSeek Harness (dsh-go) compatibility",
   "type": "module",
   "main": "./index.mjs",
   "files": [
@@ -12,7 +12,9 @@
     "README.zh-CN.md",
     "PROTOCOL.md",
     "PROTOCOL.zh-CN.md",
-    "LICENSE"
+    "LICENSE",
+    "DSH.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs"
@@ -23,15 +25,18 @@
     "magpie",
     "amazon-quick",
     "aws-quick",
-    "aws"
+    "aws",
+    "dsh",
+    "dsh-go",
+    "deepseek-harness"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/httpdone/magpie-aws-quick.git"
+    "url": "git+https://github.com/anypasss/magpie-aws-quick-dsh.git"
   },
-  "homepage": "https://github.com/httpdone/magpie-aws-quick#readme",
+  "homepage": "https://github.com/anypasss/magpie-aws-quick-dsh#readme",
   "bugs": {
-    "url": "https://github.com/httpdone/magpie-aws-quick/issues"
+    "url": "https://github.com/anypasss/magpie-aws-quick-dsh/issues"
   },
   "license": "MIT",
   "engines": {
@@ -45,5 +50,12 @@
       "en": "Your own Amazon Quick account as a provider.",
       "zh": "用你自己的 Amazon Quick 账号作为模型提供方。"
     }
-  }
+  },
+  "author": "anypasss",
+  "contributors": [
+    {
+      "name": "httpdone",
+      "url": "https://github.com/httpdone/magpie-aws-quick"
+    }
+  ]
 }

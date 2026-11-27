@@ -4,3 +4,7 @@ node_modules/
 # reverse-engineering artifacts: extracted proprietary app code + capture scripts
 # (contain device ids / session material — never publish)
 _research/
+
+# build artifacts
+*.tgz
+*.tar.gz

@@ -6,6 +6,13 @@
 这样经 magpie 路由的 Claude Code、Codex、Gemini CLI、OpenCode 等 Agent 都能用上 Quick 背后的模型
 （以 `magpie models | grep aws-quick` 列出的为准）。
 
+> **本版为 DSH / dsh-go 兼容版（0.1.15-dsh.1）。** 自动把 DeepSeek Harness 的
+> `<project_instructions>…</dsh_boost>` 系统提示词替换为中性提示，避免 Quick 服务端内容过滤
+> 把整轮对话拦掉；在 dsh-go 里选 `advanced` 也会自动走 `smart`（Quick Lite 对 advanced 会稳定 502）。
+> 详细说明见 [DSH.md](DSH.md)。
+>
+> 本仓库基于 [httpdone/magpie-aws-quick](https://github.com/httpdone/magpie-aws-quick)（MIT）整理。
+
 > **推荐客户端：Claude Code 或 pi（pi-agent）。** 插件主要针对这两个客户端开发。在 Claude Code 里，
 > 工具调用、跨轮复用 Quick 会话、中断和大文件写入都做过端到端测试；pi 发的会话亲和头会用来持续复用同一个
 > Quick 会话。其他客户端也能用，只是测得少一些。
@@ -187,6 +194,11 @@ magpie login aws-quick              # 按提示选择登录方式
   `false` 隐藏。
 - `stableDeviceId`（默认 `true`）：直连会话把按账号固定的设备 ID 作为
   `outpostId` 发送（见上文"设备 ID"）；`false` 改发空值。
+- `dshMode`（默认 `true`）：识别 DeepSeek Harness（dsh-go）的
+  `<project_instructions>…</dsh_boost>` 系统提示词块并替换成中性系统提示，
+  避免 Quick 内容过滤拦截整轮请求；`false` 原样透传。
+- `dshAdvancedFallback`（默认 `true`）：dsh 请求选择 `advanced` 时自动使用
+  `smart`，因为 Quick Lite 对 `advanced` 稳定返回上游 502。
 
 ## 常见问题
 
