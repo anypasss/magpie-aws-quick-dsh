@@ -1,6 +1,6 @@
 {
   "name": "magpie-aws-quick",
-  "version": "0.1.15-dsh.2",
+  "version": "0.1.15-dsh.3",
   "description": "magpie / OpenCode provider plugin: use your own Amazon Quick (AWS Quick) account as a provider, with DeepSeek Harness (dsh-go) compatibility",
   "type": "module",
   "main": "./index.mjs",

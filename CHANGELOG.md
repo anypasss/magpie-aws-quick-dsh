@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.15-dsh.3 — 2026-11-27
+
+- **Thinking process in dsh-go**: Quick `thinking_delta` events are translated to
+  `reasoning_content` and displayed as thinking blocks in DSH. DSH requests now
+  default to `thinking_effort: high` when the client sends no effort
+  (`dshThinkingEffort`, configurable: off/low/medium/high/max).
+- AWS Quick model metadata now advertises its reasoning levels, so Magpie/DSH can
+  offer a thinking-effort selector.
+
 ## 0.1.15-dsh.2 — 2026-11-27
 
 - `advanced` is now sent to Quick unchanged by default (`agent_mode: "advanced"`).

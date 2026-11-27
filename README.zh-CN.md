@@ -12,6 +12,7 @@
 > 详细说明见 [DSH.md](DSH.md)。
 >
 > 本仓库基于 [httpdone/magpie-aws-quick](https://github.com/httpdone/magpie-aws-quick)（MIT）整理。
+> dsh-go 会收到 Quick 的 `thinking_delta`，以 `reasoning_content` 显示为思考过程；默认思考强度为 `high`。
 
 > **推荐客户端：Claude Code 或 pi（pi-agent）。** 插件主要针对这两个客户端开发。在 Claude Code 里，
 > 工具调用、跨轮复用 Quick 会话、中断和大文件写入都做过端到端测试；pi 发的会话亲和头会用来持续复用同一个
@@ -199,6 +200,8 @@ magpie login aws-quick              # 按提示选择登录方式
   避免 Quick 内容过滤拦截整轮请求；`false` 原样透传。
 - `dshAdvancedFallback`（默认 `false`）：可选降级。打开后 dsh 请求选择
   `advanced` 时改用 `smart`，用于套餐本身没有 advanced 档位的情况。
+- `dshThinkingEffort`（默认 `high`）：dsh 请求没有指定思考强度时使用的默认值；
+  可选 `off` / `low` / `medium` / `high` / `max`。
 
 ## 常见问题
 

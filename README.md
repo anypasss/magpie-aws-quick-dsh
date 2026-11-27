@@ -15,6 +15,7 @@ Gemini CLI, OpenCode, etc. â€” can use the models behind Quick
 >
 > This repository is a DSH-compatibility fork of
 > [httpdone/magpie-aws-quick](https://github.com/httpdone/magpie-aws-quick) (MIT).
+> dsh-go receives Quick's `thinking_delta` as `reasoning_content` and shows it as the thinking process; the default thinking effort is `high`.
 
 > **Recommended clients: Claude Code or pi (pi-agent).** The plugin is
 > developed against these two. In Claude Code, tool calls, thread reuse
@@ -236,6 +237,8 @@ A few plugin options tune request handling (`magpie plugin options aws-quick '{â
   turn; `false` passes it through.
 - `dshAdvancedFallback` (default `false`): optional fallback that routes dsh's
   `advanced` model to `smart` when the account's Quick plan has no advanced tier.
+- `dshThinkingEffort` (default `high`): thinking level used for dsh requests when
+  the client sends none; one of `off`, `low`, `medium`, `high`, `max`.
 
 ## FAQ
 

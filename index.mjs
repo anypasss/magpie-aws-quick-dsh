@@ -43,6 +43,8 @@
  *                system prompt so Quick's content filter accepts the turn (default true)
  *   dshAdvancedFallback optional: route DSH's `advanced` model to `smart` if the plan
  *                has no advanced tier (default false; advanced is sent as-is)
+ *   dshThinkingEffort default thinking level for DSH requests when the client
+ *                sends none (off/low/medium/high/max; default high)
  *   log          function(line) for plugin diagnostics
  *
  * Models are Quick's agent modes, not raw model ids:
@@ -67,6 +69,16 @@ const BASE = 'https://quick.aws.com/magpie-aws-quick/v1'
 
 const BASE_MODEL = {
   limit: { context: 1000000, output: 64000 },
+  reasoning: true,
+  // Quick's thinking_effort accepts off/low/medium/high/max; advertise them so
+  // Magpie's model picker and DSH can offer a reasoning selector.
+  reasoning_options: [{ type: 'effort', values: ['none', 'low', 'medium', 'high', 'max'] }],
+  variants: {
+    low: { reasoningEffort: 'low' },
+    medium: { reasoningEffort: 'medium' },
+    high: { reasoningEffort: 'high' },
+    max: { reasoningEffort: 'max' },
+  },
   // Quick's own agent tools run server-side; OpenAI-style function calling is
   // layered on top as a <tool_call> text convention (lib/tools.mjs).
   tool_call: true,
@@ -414,6 +426,17 @@ export const AwsQuickAuthPlugin = async (_input, options) => {
           descriptions: {
             zh: '可选的降级：dsh 请求选择 advanced 时改用 smart。默认关闭；只有 Quick 套餐没有 advanced 档位时才建议打开。',
             'zh-TW': '可選的降級：dsh 請求選擇 advanced 時改用 smart。預設關閉；只有 Quick 方案沒有 advanced 檔位時才建議開啟。',
+          },
+        },
+        {
+          key: 'dshThinkingEffort',
+          label: 'DSH thinking effort',
+          description: 'Default thinking level for DSH requests when the client sends none. Off / low / medium / high / max; default high.',
+          default: 'high',
+          labels: { zh: 'dsh 默认思考强度', 'zh-TW': 'dsh 預設思考強度' },
+          descriptions: {
+            zh: 'dsh 请求没有指定思考强度时使用的默认值：off / low / medium / high / max，默认 high。',
+            'zh-TW': 'dsh 請求沒有指定思考強度時使用的預設值：off / low / medium / high / max，預設 high。',
           },
         },
       ],

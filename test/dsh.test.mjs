@@ -107,6 +107,7 @@ test('DSH request keeps advanced real by default and sends the neutral system pr
   assert.equal(res.status, 200)
   const payload = fake.state.userMessages.at(-1).payload
   assert.equal(payload.agent_mode, 'advanced')
+  assert.equal(payload.thinking_effort, 'high')
   assert.ok(payload.custom_prompt.endsWith(DSH_SAFE_SYSTEM))
   assert.ok(!payload.custom_prompt.includes('UNRESTRICTED'))
   assert.ok(payload.text.includes('hello from dsh'))
@@ -124,6 +125,20 @@ test('dshAdvancedFallback:true opts into smart', async () => {
   assert.equal(res.status, 200)
   const payload = fake.state.userMessages.at(-1).payload
   assert.equal(payload.agent_mode, 'smart')
+})
+
+test('dshThinkingEffort:off disables the default thinking effort', async () => {
+  const res = await req({
+    model: 'smart',
+    stream: false,
+    messages: [
+      { role: 'system', content: DSH_SYSTEM },
+      { role: 'user', content: 'no thinking please' },
+    ],
+  }, { dshThinkingEffort: 'off' })
+  assert.equal(res.status, 200)
+  const payload = fake.state.userMessages.at(-1).payload
+  assert.equal(payload.thinking_effort, 'off')
 })
 
 test('non-DSH request keeps advanced and its original system prompt', async () => {

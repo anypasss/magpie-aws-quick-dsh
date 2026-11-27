@@ -1,4 +1,4 @@
-# DSH / dsh-go 兼容版（0.1.15-dsh.2）
+# DSH / dsh-go 兼容版（0.1.15-dsh.3）
 
 这个版本基于上游 `magpie-aws-quick` 0.1.14，增加了对 DeepSeek Harness（DSH / dsh-go）的兼容处理。
 上游仓库：[httpdone/magpie-aws-quick](https://github.com/httpdone/magpie-aws-quick)（MIT）。
@@ -28,6 +28,18 @@ DSH 会按普通 502 重试几次，最后界面表现为一直不回答；新�
    DSH 清洗逻辑误伤。
 4. 非 DSH 客户端（Claude Code、pi、OpenCode 等）行为与 0.1.14 一致。
 
+## 思考过程
+
+Quick 的 `thinking_delta` 事件会被插件转换成 OpenAI 的 `reasoning_content`；dsh-go 会把它显示成
+和 DeepSeek 一样的思考块。DSH 请求没有指定思考强度时默认使用 `high`，可在 Magpie 插件选项里改：
+
+```bash
+magpie plugin options '/root/workspace/magpie-aws-quick-dsh' '{"dshThinkingEffort":"medium"}'
+```
+
+可选值：`off` / `low` / `medium` / `high` / `max`。简单问题 Quick 可能直接回答、不产生思考块；
+复杂问题或需要工具的任务通常会显示思考过程。
+
 ## 实测
 
 - `npm test`：179 项测试全部通过（新增 `test/dsh.test.mjs`）。
@@ -45,7 +57,7 @@ DSH 会按普通 502 重试几次，最后界面表现为一直不回答；新�
 magpie plugin add /root/workspace/magpie-aws-quick-dsh
 
 # 或者用打包好的 tarball
-magpie plugin add /path/to/magpie-aws-quick-0.1.15-dsh.2.tgz
+magpie plugin add /path/to/magpie-aws-quick-0.1.15-dsh.3.tgz
 
 # 如果列表里还留着旧的 npm 插件，避免两个插件同时注册 aws-quick：
 magpie plugin rm magpie-aws-quick@latest
