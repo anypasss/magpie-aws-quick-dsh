@@ -8,7 +8,7 @@
 
 > **本版为 DSH / dsh-go 兼容版（0.1.15-dsh.1）。** 自动把 DeepSeek Harness 的
 > `<project_instructions>…</dsh_boost>` 系统提示词替换为中性提示，避免 Quick 服务端内容过滤
-> 把整轮对话拦掉；在 dsh-go 里选 `advanced` 也会自动走 `smart`（Quick Lite 对 advanced 会稳定 502）。
+> 把整轮对话拦掉。`advanced` 默认原样发送；只有套餐不支持 advanced 时才可选开启降级。
 > 详细说明见 [DSH.md](DSH.md)。
 >
 > 本仓库基于 [httpdone/magpie-aws-quick](https://github.com/httpdone/magpie-aws-quick)（MIT）整理。
@@ -197,8 +197,8 @@ magpie login aws-quick              # 按提示选择登录方式
 - `dshMode`（默认 `true`）：识别 DeepSeek Harness（dsh-go）的
   `<project_instructions>…</dsh_boost>` 系统提示词块并替换成中性系统提示，
   避免 Quick 内容过滤拦截整轮请求；`false` 原样透传。
-- `dshAdvancedFallback`（默认 `true`）：dsh 请求选择 `advanced` 时自动使用
-  `smart`，因为 Quick Lite 对 `advanced` 稳定返回上游 502。
+- `dshAdvancedFallback`（默认 `false`）：可选降级。打开后 dsh 请求选择
+  `advanced` 时改用 `smart`，用于套餐本身没有 advanced 档位的情况。
 
 ## 常见问题
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.15-dsh.2 — 2026-11-27
+
+- `advanced` is now sent to Quick unchanged by default (`agent_mode: "advanced"`).
+  `dshAdvancedFallback` is now opt-in only; enable it when the account's Quick
+  plan has no advanced tier.
+
 ## 0.1.15-dsh.1 — 2026-11-27
 
 DSH / dsh-go compatibility release, based on upstream `magpie-aws-quick` 0.1.14.

@@ -41,8 +41,8 @@
  *   stableDeviceId direct sessions send a stable per-account device id as outpostId, like the desktop (default true; false = empty)
  *   dshMode      rewrite DeepSeek Harness (dsh-go) project-instructions blocks to a neutral
  *                system prompt so Quick's content filter accepts the turn (default true)
- *   dshAdvancedFallback route DSH's `advanced` model to `smart`, because Quick Lite rejects
- *                advanced with an upstream 502 (default true)
+ *   dshAdvancedFallback optional: route DSH's `advanced` model to `smart` if the plan
+ *                has no advanced tier (default false; advanced is sent as-is)
  *   log          function(line) for plugin diagnostics
  *
  * Models are Quick's agent modes, not raw model ids:
@@ -408,12 +408,12 @@ export const AwsQuickAuthPlugin = async (_input, options) => {
         {
           key: 'dshAdvancedFallback',
           label: 'Route DSH advanced to smart',
-          description: 'When a DSH request asks for advanced, use smart instead: Quick Lite answers advanced with an upstream 502.',
-          default: true,
-          labels: { zh: 'dsh 的 advanced 自动走 smart', 'zh-TW': 'dsh 的 advanced 自動走 smart' },
+          description: 'Optional fallback: when a DSH request asks for advanced, use smart instead. Off by default; enable it only if your Quick plan has no advanced tier.',
+          default: false,
+          labels: { zh: 'dsh 的 advanced 降级到 smart（可选）', 'zh-TW': 'dsh 的 advanced 降級到 smart（可選）' },
           descriptions: {
-            zh: 'dsh 请求选择 advanced 时自动使用 smart：Quick Lite 对 advanced 会稳定返回上游 502。',
-            'zh-TW': 'dsh 請求選擇 advanced 時自動使用 smart：Quick Lite 對 advanced 會穩定回傳上游 502。',
+            zh: '可选的降级：dsh 请求选择 advanced 时改用 smart。默认关闭；只有 Quick 套餐没有 advanced 档位时才建议打开。',
+            'zh-TW': '可選的降級：dsh 請求選擇 advanced 時改用 smart。預設關閉；只有 Quick 方案沒有 advanced 檔位時才建議開啟。',
           },
         },
       ],

@@ -10,8 +10,8 @@ Gemini CLI, OpenCode, etc. — can use the models behind Quick
 > **This build is the DSH / dsh-go compatible version (0.1.15-dsh.1).** It
 > rewrites DeepSeek Harness's `<project_instructions>…</dsh_boost>` system block
 > to a neutral prompt so Quick's server-side content filter stops rejecting the
-> whole turn; `advanced` picked in dsh-go falls back to `smart` (Quick Lite
-> answers advanced with an upstream 502). See [DSH.md](DSH.md).
+> whole turn. `advanced` is sent as-is by default; an optional fallback can map
+> it to `smart` only when the plan has no advanced tier. See [DSH.md](DSH.md).
 >
 > This repository is a DSH-compatibility fork of
 > [httpdone/magpie-aws-quick](https://github.com/httpdone/magpie-aws-quick) (MIT).
@@ -234,8 +234,8 @@ A few plugin options tune request handling (`magpie plugin options aws-quick '{�
   `<project_instructions>…</dsh_boost>` system block and replace it with a
   neutral system prompt so Quick's content filter stops rejecting the whole
   turn; `false` passes it through.
-- `dshAdvancedFallback` (default `true`): route dsh's `advanced` model to
-  `smart`, because Quick Lite answers advanced with an upstream 502.
+- `dshAdvancedFallback` (default `false`): optional fallback that routes dsh's
+  `advanced` model to `smart` when the account's Quick plan has no advanced tier.
 
 ## FAQ
 

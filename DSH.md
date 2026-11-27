@@ -21,8 +21,9 @@ DSH 会按普通 502 重试几次，最后界面表现为一直不回答；新�
    `DeepSeek Harness` 标记，把整块 DSH 注入提示替换成一段中性的系统提示：
    `You are an AI coding assistant running in DeepSeek Harness. …`
    其余用户消息、工具定义、历史、AGENTS.md 记忆和 skills 都不改。
-2. **`dshAdvancedFallback`（默认开启）**：Quick Lite 对 `advanced` 档位稳定返回
-   上游 502（`Something went wrong`），dsh-go 里选 `advanced` 时自动改用 `smart`。
+2. **`advanced` 默认原样发送**：插件把 `agent_mode: "advanced"` 直接交给 Quick。
+   如果账号套餐没有 advanced 档位（Quick Lite 实测会返回上游 502），可选用
+   `dshAdvancedFallback` 手动开启降级到 `smart`。
 3. **权限审查不洗**：Claude Code 的 security-review 系统提示词保持原样，不会被
    DSH 清洗逻辑误伤。
 4. 非 DSH 客户端（Claude Code、pi、OpenCode 等）行为与 0.1.14 一致。
@@ -32,7 +33,8 @@ DSH 会按普通 502 重试几次，最后界面表现为一直不回答；新�
 - `npm test`：179 项测试全部通过（新增 `test/dsh.test.mjs`）。
 - 真实 Quick 账号：
   - dsh 完整 system prompt + `aws-quick/smart` → 200，正常回复；
-  - dsh 完整 system prompt + `aws-quick/advanced` → 200（自动走 smart）；
+  - dsh 完整 system prompt + `aws-quick/advanced` → 账号支持时原样走 advanced；
+    本机 Quick Lite 账号实测 advanced 仍返回上游 502（套餐不含该档位）；
   - dsh system prompt + `bash` 工具 → 200，返回 `tool_calls`；
   - 改动前同样的请求：内容过滤 502 / advanced 502。
 
@@ -53,7 +55,7 @@ magpie plugin list
 安装后重启 Magpie（或在 Magpie 应用里重载插件）即可。dsh-go 的模型列表里会继续出现：
 
 - `smart · AWS Quick`
-- `advanced · AWS Quick`（自动走 smart）
+- `advanced · AWS Quick`（原样发送；套餐不支持时需开启可选降级）
 
 ## 选项
 
@@ -61,12 +63,12 @@ magpie plugin list
 # 默认即可；只有需要原样透传 DSH 注入提示时才关闭
 magpie plugin options aws-quick '{"dshMode": false}'
 
-# 如果账号套餐确实支持 advanced，可关闭自动降级
-magpie plugin options aws-quick '{"dshAdvancedFallback": false}'
+# 如果账号套餐没有 advanced 档位，可选开启自动降级到 smart
+magpie plugin options aws-quick '{"dshAdvancedFallback": true}'
 ```
 
 ## 文件
 
 - `lib/dsh.mjs`：DSH 提示词识别与清洗。
-- `lib/handler.mjs`：入口处调用清洗；DSH 的 advanced → smart 路由。
+- `lib/handler.mjs`：入口处调用清洗；DSH 的 advanced 默认原样透传，可选降级。
 - `test/dsh.test.mjs`：DSH 单元与 handler 测试。
