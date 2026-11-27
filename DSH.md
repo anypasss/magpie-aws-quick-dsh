@@ -1,4 +1,4 @@
-# DSH / dsh-go 兼容版（0.1.15-dsh.1）
+# DSH / dsh-go 兼容版（0.1.15-dsh.2）
 
 这个版本基于上游 `magpie-aws-quick` 0.1.14，增加了对 DeepSeek Harness（DSH / dsh-go）的兼容处理。
 上游仓库：[httpdone/magpie-aws-quick](https://github.com/httpdone/magpie-aws-quick)（MIT）。
@@ -45,7 +45,7 @@ DSH 会按普通 502 重试几次，最后界面表现为一直不回答；新�
 magpie plugin add /root/workspace/magpie-aws-quick-dsh
 
 # 或者用打包好的 tarball
-magpie plugin add /path/to/magpie-aws-quick-0.1.15-dsh.1.tgz
+magpie plugin add /path/to/magpie-aws-quick-0.1.15-dsh.2.tgz
 
 # 如果列表里还留着旧的 npm 插件，避免两个插件同时注册 aws-quick：
 magpie plugin rm magpie-aws-quick@latest

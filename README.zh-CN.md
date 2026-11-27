@@ -6,7 +6,7 @@
 这样经 magpie 路由的 Claude Code、Codex、Gemini CLI、OpenCode 等 Agent 都能用上 Quick 背后的模型
 （以 `magpie models | grep aws-quick` 列出的为准）。
 
-> **本版为 DSH / dsh-go 兼容版（0.1.15-dsh.1）。** 自动把 DeepSeek Harness 的
+> **本版为 DSH / dsh-go 兼容版（0.1.15-dsh.2）。** 自动把 DeepSeek Harness 的
 > `<project_instructions>…</dsh_boost>` 系统提示词替换为中性提示，避免 Quick 服务端内容过滤
 > 把整轮对话拦掉。`advanced` 默认原样发送；只有套餐不支持 advanced 时才可选开启降级。
 > 详细说明见 [DSH.md](DSH.md)。

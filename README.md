@@ -7,7 +7,7 @@ provider (`aws-quick`), so agents routed through magpie — Claude Code, Codex,
 Gemini CLI, OpenCode, etc. — can use the models behind Quick
 (see `magpie models | grep aws-quick`).
 
-> **This build is the DSH / dsh-go compatible version (0.1.15-dsh.1).** It
+> **This build is the DSH / dsh-go compatible version (0.1.15-dsh.2).** It
 > rewrites DeepSeek Harness's `<project_instructions>…</dsh_boost>` system block
 > to a neutral prompt so Quick's server-side content filter stops rejecting the
 > whole turn. `advanced` is sent as-is by default; an optional fallback can map
